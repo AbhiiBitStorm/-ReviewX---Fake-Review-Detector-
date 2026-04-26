@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReviewX - Fake Review Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Review<b>X</b></span>
+        </div>
+        <div class="nav-badge">
+            <i class="fa-solid fa-circle status-dot"></i>
+            API Live
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-tag">
+            <i class="fa-solid fa-bolt"></i>
+            AI Powered Review Scanner
+        </div>
+        <h1>Detect Fake Reviews<br><span class="gradient-text">In Seconds</span></h1>
+        <p class="hero-sub">
+            Scan Amazon, Flipkart and Meesho product reviews
+            instantly. Save your money from fake products! 💸
+        </p>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <div class="platform-icons">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/Flipkart_logo.svg" alt="Flipkart">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Meesho_Logo.svg" alt="Meesho">
+            </div>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-link input-icon"></i>
+                <input
+                    type="text"
+                    id="productUrl"
+                    placeholder="Paste your product URL here..."
+                />
+                <button id="analyzeBtn" onclick="analyzeReviews()">
+                    <span id="btnText">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Scan Now
+                    </span>
+                    <span id="btnLoader" class="hidden">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        Scanning...
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <b>10K+</b>
+                <span>Reviews Analyzed</span>
+            </div>
+            <div class="divider"></div>
+            <div class="stat">
+                <b>95%</b>
+                <span>Accuracy</span>
+            </div>
+            <div class="divider"></div>
+            <div class="stat">
+                <b>3</b>
+                <span>Platforms Supported</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Section -->
+    <section class="result-section hidden" id="resultSection">
+
+        <!-- Trust Score Card -->
+        <div class="trust-card">
+            <div class="trust-left">
+                <p class="trust-label">Trust Score</p>
+                <div class="trust-score" id="trustScore">0</div>
+                <p class="trust-level" id="trustLevel">-</p>
+            </div>
+            <div class="trust-right">
+                <div class="donut-chart">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="donut-bg" cx="50" cy="50" r="40"/>
+                        <circle class="donut-real" id="donutReal" cx="50" cy="50" r="40"
+                            stroke-dasharray="0 251.2"
+                            stroke-dashoffset="0"/>
+                        <circle class="donut-fake" id="donutFake" cx="50" cy="50" r="40"
+                            stroke-dasharray="0 251.2"
+                            stroke-dashoffset="0"/>
+                    </svg>
+                    <div class="donut-center">
+                        <span id="fakePercent">0%</span>
+                        <small>Fake</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="mini-stats">
+            <div class="mini-card green">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <b id="realCount">0</b>
+                    <span>Real Reviews</span>
+                </div>
+            </div>
+            <div class="mini-card red">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <div>
+                    <b id="fakeCount">0</b>
+                    <span>Fake Reviews</span>
+                </div>
+            </div>
+            <div class="mini-card blue">
+                <i class="fa-solid fa-list"></i>
+                <div>
+                    <b id="totalCount">0</b>
+                    <span>Total Reviews</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews List -->
+        <div class="reviews-header">
+            <h3>Review Analysis</h3>
+            <div class="filter-tabs">
+                <button class="tab active" onclick="filterReviews('all')">All</button>
+                <button class="tab" onclick="filterReviews('fake')">🔴 Fake</button>
+                <button class="tab" onclick="filterReviews('real')">🟢 Real</button>
+            </div>
+        </div>
+
+        <div class="reviews-list" id="reviewsList"></div>
+
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="features">
+        <h2>How Does It Work?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h4>Paste URL</h4>
+                <p>Copy any product link and paste it in the search box above</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h4>AI Scans It</h4>
+                <p>Our AI model deeply analyzes each review for fake patterns</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h4>See Results</h4>
+                <p>Get fake vs real percentage and overall trust score</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h4>Save Money</h4>
+                <p>Make smart decisions and avoid fake products online</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Check Section -->
+    <section class="checks-section">
+        <h2>What We Check?</h2>
+        <div class="checks-grid">
+            <div class="check-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Review Length Analysis</span>
+            </div>
+            <div class="check-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Sentiment vs Rating Match</span>
+            </div>
+            <div class="check-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Repetitive Word Detection</span>
+            </div>
+            <div class="check-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Verified Purchase Check</span>
+            </div>
+            <div class="check-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Generic Word Detection</span>
+            </div>
+            <div class="check-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Excessive Punctuation Check</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            Review<b>X</b>
+        </div>
+        <p>Protecting buyers from fake reviews since 2024</p>
+        <p class="footer-copy">Made with Mohini...@A</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
